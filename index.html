@@ -266,7 +266,7 @@ textarea.inp{min-height:96px;resize:vertical}
   </div>
 </header>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between"><span>© 2026 Artistea · Berlin · Beta: listings are examples while we onboard partners</span><span><a href="#feedback">Feedback</a> · <a href="impressum.html">Impressum</a> · <a href="impressum.html#privacy">Privacy</a></span></div></footer>
+<footer><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between"><span>© 2026 Artistea · Berlin · Listings are real calls checked on 27 Nov 2026; always confirm details in the original call</span><span><a href="#feedback">Feedback</a> · <a href="impressum.html">Impressum</a> · <a href="impressum.html#privacy">Privacy</a></span></div></footer>
 <nav class="tabs" aria-label="Tabs">
   <a href="#home" data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>home</a>
   <a href="#explore" data-tab="explore"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>explore</a>
@@ -482,7 +482,7 @@ const sw=org=>`<div class="switch" role="tablist"><a href="#you" class="${org?""
 V.you=()=>!S.profile.registered?V.join():`<div class="view"><div class="stack"><div class="head"><h1 class="t pink">You</h1>${sw(false)}</div><p class="sub">Your studio: everything about your practice in one place.</p></div>
   ${catsHtml(STUDIO.map(([k,n,s],i)=>({href:"#s-"+k,name:n,sub:s,style:art(k,PRACTICES[(i*3)%14][0])})))}</div>`;
 V.org=()=>`<div class="view"><div class="stack"><div class="head"><h1 class="t pink">${esc(S.orgName)}</h1>${sw(true)}</div><p class="sub">Your workspace for publishing opportunities and finding artists. This is a preview of what galleries, studios and funders will get.</p></div>
-  <form class="box" id="org-interest" name="org-interest"><h3>Run a gallery, studio, school or fund?</h3><p class="sub small">Leave your contact and we'll invite you to publish opportunities on Artistea.</p><div class="two"><div class="field"><label for="oi-org">Organisation</label><input class="inp" id="oi-org" name="organisation" required></div><div class="field"><label for="oi-email">Email</label><input class="inp" id="oi-email" name="email" type="email" required></div></div><button class="pill solid" type="submit" style="width:max-content">I'm interested</button></form>
+  <form class="box" id="org-interest" name="org-interest"><p class="small demonote" style="background:#fff4f8;border-radius:10px;padding:8px 12px;margin:0 0 8px">This is a demo. No data is sent anywhere.</p><h3>Run a gallery, studio, school or fund?</h3><p class="sub small">Leave your contact and we'll invite you to publish opportunities on Artistea.</p><div class="two"><div class="field"><label for="oi-org">Organisation</label><input class="inp" id="oi-org" name="organisation" required></div><div class="field"><label for="oi-email">Email</label><input class="inp" id="oi-email" name="email" type="email" required></div></div><button class="pill solid" type="submit" style="width:max-content">I'm interested</button></form>
   ${catsHtml(ORG.map(([k,n,s],i)=>({href:"#s-"+k,name:n,sub:s,style:art(k,PRACTICES[(i*5)%14][0])})))}</div>`;
 
 const S_V={};
@@ -767,9 +767,10 @@ addEventListener("hashchange",route);
 const rerender=()=>{const y=scrollY;route();scrollTo(0,y)};
 
 /* ================= SIGN-UP & FEEDBACK (Netlify Forms) ================= */
-function netlify(form,data){return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":form,...data}).toString()}).then(r=>{if(!r.ok)throw new Error(r.status)})}
+const DEMO_NOTE="This is a demo. No data is sent anywhere.";
+function netlify(form,data){return Promise.resolve();return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":form,...data}).toString()}).then(r=>{if(!r.ok)throw new Error(r.status)})}
 const PRACTICE_OPTS=PRACTICES.map(p=>p[1]);
-V.join=()=>S.profile.registered?V.welcome():`<div class="view"><div class="detail"><form class="wide" id="join-form" name="artist-signup">
+V.join=()=>S.profile.registered?V.welcome():`<div class="view"><div class="detail"><form class="wide" id="join-form" name="artist-signup"><p class="small demonote" style="background:#fff4f8;border-radius:10px;padding:8px 12px;margin:0 0 8px">This is a demo. No data is sent anywhere.</p>
   <div class="stack"><p class="eyebrow">Free beta for artists</p><h1 class="t">Join Artistea</h1><p class="sub">Create your studio: save open calls, track applications and build your career roadmap. It takes two minutes.</p></div>
   <div class="two"><div class="field"><label for="j-name">Your name</label><input class="inp" id="j-name" name="name" required autocomplete="name"></div>
   <div class="field"><label for="j-email">Email</label><input class="inp" id="j-email" name="email" type="email" required autocomplete="email"></div></div>
@@ -784,7 +785,7 @@ V.join=()=>S.profile.registered?V.welcome():`<div class="view"><div class="detai
   <button class="btn" type="submit" style="width:max-content">create my studio</button></form>
   <aside class="side stack"><div class="hero" style="${art("joinhero","oil-painting")}"></div><div class="box"><h3>In your studio</h3><div class="rows">${["Career roadmap with next steps","Saved open calls, grants, residencies","Application tracker with deadlines","Artwork Passport for every work","Portfolio builder with PDF export"].map(x=>`<div class="rowi"><b>${x}</b><span class="pink">✓</span></div>`).join("")}</div></div></aside></div></div>`;
 V.welcome=()=>`<div class="view"><div class="box" style="text-align:center;padding:48px 24px;justify-items:center"><h1 class="t">Welcome, ${esc(S.profile.name)}!</h1><p class="sub" style="max-width:46ch">Your studio is ready. Start with your career goal, then save the opportunities that fit.</p><div class="pills" style="justify-content:center"><a class="btn" href="#s-career">set my goal</a><a class="btn ghost" href="#x-open-calls">browse open calls</a></div></div></div>`;
-V.feedback=()=>`<div class="view"><form class="wide" id="feedback-form" name="feedback"><div class="stack"><h1 class="t pink">Feedback</h1><p class="sub">You're using an early version of Artistea. What works, what's missing? Every answer goes straight to the founders.</p></div>
+V.feedback=()=>`<div class="view"><form class="wide" id="feedback-form" name="feedback"><p class="small demonote" style="background:#fff4f8;border-radius:10px;padding:8px 12px;margin:0 0 8px">This is a demo. No data is sent anywhere.</p><div class="stack"><h1 class="t pink">Feedback</h1><p class="sub">You're using an early version of Artistea. What works, what's missing? Every answer goes straight to the founders.</p></div>
   <div class="field"><label for="fb-useful">How useful is Artistea for you? (1–5)</label><select class="inp" id="fb-useful" name="useful"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div>
   <div class="field"><label for="fb-best">What did you like most?</label><textarea class="inp" id="fb-best" name="best"></textarea></div>
   <div class="field"><label for="fb-missing">What's missing or confusing?</label><textarea class="inp" id="fb-missing" name="missing"></textarea></div>
@@ -817,9 +818,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,[data-lik
 });
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
   if(f.id==="join-form"){const fd=new FormData(f),data={};fd.forEach((v,k)=>data[k]=data[k]?data[k]+", "+v:v);const btn=f.querySelector("[type=submit]");btn.disabled=true;btn.textContent="creating…";
-    netlify("artist-signup",data).catch(err=>console.warn("signup not sent",err)).finally(()=>{Object.assign(S.profile,{name:data.name,email:data.email,city:data.city,practice:data.practice,registered:true});persist();location.hash="welcome"});return}
-  if(f.id==="feedback-form"){const data={};new FormData(f).forEach((v,k)=>data[k]=v);netlify("feedback",data).then(()=>{toast("Thank you! Feedback sent");location.hash="home"}).catch(()=>toast("Couldn't send. Please try again"));return}
-  if(f.id==="org-interest"){const data={};new FormData(f).forEach((v,k)=>data[k]=v);netlify("org-interest",data).then(()=>{f.innerHTML='<p class="pink" style="font-weight:700">Thank you! We will be in touch.</p>'}).catch(()=>toast("Couldn't send. Please try again"));return}
+    toast(DEMO_NOTE);netlify("artist-signup",data).catch(err=>console.warn("signup not sent",err)).finally(()=>{Object.assign(S.profile,{name:data.name,email:data.email,city:data.city,practice:data.practice,registered:true});persist();location.hash="welcome"});return}
+  if(f.id==="feedback-form"){const data={};new FormData(f).forEach((v,k)=>data[k]=v);netlify("feedback",data).then(()=>{toast(DEMO_NOTE);location.hash="home"}).catch(()=>toast("Couldn't send. Please try again"));return}
+  if(f.id==="org-interest"){const data={};new FormData(f).forEach((v,k)=>data[k]=v);netlify("org-interest",data).then(()=>{f.innerHTML='<p class="pink" style="font-weight:700">Thank you! This is a demo. No data is sent anywhere.</p>'}).catch(()=>toast("Couldn't send. Please try again"));return}
   if(f.id==="pay"){S.bookings.push({id:f.dataset.id,at:Date.now()});persist();location.hash="confirmed-"+f.dataset.id}
   if(f.id==="passport"){const w=S.artworks.find(x=>x.id===f.dataset.id);new FormData(f).forEach((v,k)=>w[k]=v);persist();toast("Passport saved");rerender()}
   if(f.id==="profile-form"){new FormData(f).forEach((v,k)=>S.profile[k]=v);persist();toast("Profile saved");rerender()}
@@ -1018,6 +1019,7 @@ document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest(
    (exact matches, parts split by " · ", and a few number patterns). Names of real listings, organisations, artists and
    works stay in their original language. The portfolio document (.a4) follows its own language setting. */
 const DE={
+"Listings are real calls checked on 27 Nov 2026; always confirm details in the original call":"Die Ausschreibungen sind echt, geprüft am 27. Nov. 2026; Details bitte immer in der Originalausschreibung prüfen","This is a demo. No data is sent anywhere.":"Dies ist eine Demo. Es werden keine Daten gesendet.",
 "Home":"Start","Explore":"Entdecken","Nearby":"In der Nähe","Favorites":"Favoriten","You":"Du","home":"Start","explore":"Entdecken","nearby":"Nähe","favorites":"Favoriten","you":"Du",
 "Main":"Hauptmenü","Search":"Suche","Save":"Merken","Tabs":"Tabs",
 "check events nearby":"Events in der Nähe","my next career step":"mein nächster Karriereschritt","New opportunities":"Neue Möglichkeiten","view all":"alle ansehen",
